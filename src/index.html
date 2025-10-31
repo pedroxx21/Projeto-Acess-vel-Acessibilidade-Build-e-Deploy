@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Entrega Final — Projeto Acessível</title>
+  <meta name="description" content="Entrega final com GitFlow, WCAG 2.1 AA, otimização e deploy." />
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 id="site-title">Projeto Acessível</h1>
+        <p class="sr-only" id="site-desc">Entrega final com foco em WCAG 2.1 AA, GitFlow e deploy</p>
+      </div>
+
+      <nav role="navigation" aria-label="Menu principal" class="main-nav">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" id="navToggle">Menu</button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="#main">Início</a></li>
+          <li><a href="#features">Funcionalidades</a></li>
+          <li><a href="#about">Sobre</a></li>
+        </ul>
+      </nav>
+
+      <div class="controls" role="region" aria-label="Controles de visualização">
+        <button id="toggle-theme" class="control-btn" aria-pressed="false" aria-label="Alternar modo escuro">🌙 <span class="vis">modo</span></button>
+        <button id="toggle-contrast" class="control-btn" aria-pressed="false" aria-label="Alternar alto contraste">⚡ <span class="vis">alto contraste</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main" tabindex="-1" class="container">
+    <section id="hero" aria-labelledby="hero-title" class="hero">
+      <h2 id="hero-title">Entrega Final — Acessibilidade, Build e Deploy</h2>
+      <p>Projeto demonstrativo com foco em controle de versão (GitFlow), conformidade WCAG 2.1 AA e otimização para produção.</p>
+    </section>
+
+    <section id="features" aria-labelledby="features-title" class="card-list">
+      <h3 id="features-title">Funcionalidades implementadas</h3>
+      <ul>
+        <li>Navegação por teclado (skip link e foco visível)</li>
+        <li>Estrutura semântica e roles</li>
+        <li>Modo escuro e versão de alto contraste (persistidos)</li>
+        <li>Suporte adequado para leitores de tela (aria-labels e aria-live)</li>
+      </ul>
+    </section>
+
+    <section id="about" aria-labelledby="about-title" class="card">
+      <h3 id="about-title">Sobre a entrega</h3>
+      <p>Inclui scripts de build, templates de PR/Issue e workflow para deploy em GitHub Pages.</p>
+
+      <div class="controls-demo" aria-hidden="false">
+        <p><strong>Status:</strong> <span role="status" aria-live="polite" id="status-text">Aplicação carregada.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo" class="site-footer">
+    <div class="container">
+      <p>© 2025 — Entrega Final | Desenvolvido para disciplina universitária</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

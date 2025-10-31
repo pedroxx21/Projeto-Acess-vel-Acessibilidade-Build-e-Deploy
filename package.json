@@ -1,0 +1,22 @@
+{
+  "name": "entrega-final-acessivel",
+  "version": "1.0.0",
+  "description": "Entrega final — GitFlow, WCAG 2.1 AA, otimização e deploy",
+  "main": "build.js",
+  "scripts": {
+    "dev": "esbuild src/app.js --bundle --sourcemap --outfile=build/app.js --watch",
+    "build:js": "esbuild src/app.js --bundle --minify --outfile=build/app.js",
+    "build:css": "cleancss -o build/styles.css src/styles.css",
+    "build:html": "html-minifier --collapse-whitespace --remove-comments --minify-css true --minify-js true -o build/index.html src/index.html",
+    "build": "npm run build:js && npm run build:css && npm run build:html",
+    "preview": "npx http-server build -p 8080",
+    "compress-images": "imagemin images/* --out-dir=build/images || echo 'imagemin não instalado'",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "esbuild": "^0.18.0",
+    "html-minifier": "^4.0.0",
+    "clean-css-cli": "^5.3.0",
+    "imagemin-cli": "^7.0.1"
+  }
+}

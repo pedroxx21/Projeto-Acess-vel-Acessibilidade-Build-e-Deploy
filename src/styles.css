@@ -1,0 +1,126 @@
+/* Variáveis de tema base */
+:root{
+  --bg: #ffffff;
+  --card-bg: #ffffff;
+  --text: #072033;
+  --muted: #374151;
+  --accent: #0b6e4f;
+  --focus: #ffb703;
+  --radius: 12px;
+  --gap: 1rem;
+  --container-padding: 1rem;
+  --max-width: 1100px;
+  --shadow: 0 6px 18px rgba(7,32,51,0.06);
+  --btn-bg: #0b6e4f;
+  --btn-color: #ffffff;
+}
+
+/* Dark mode (aplicado quando html tiver data-theme="dark") */
+html[data-theme="dark"] {
+  --bg: #071928;
+  --card-bg: #081625;
+  --text: #e6f0f1;
+  --muted: #cbd5e1;
+  --accent: #3bd3a3;
+  --btn-bg: #165f4b;
+  --btn-color: #fff;
+}
+
+/* High contrast mode (aplicado quando html tiver data-theme="high-contrast") */
+html[data-theme="high-contrast"] {
+  --bg: #000000;
+  --card-bg: #000000;
+  --text: #ffff00;
+  --muted: #ffffff;
+  --accent: #ffff00;
+  --btn-bg: #ffff00;
+  --btn-color: #000000;
+  --focus: #ffffff;
+}
+
+/* Reset minimal */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+.container{ max-width:var(--max-width); margin:0 auto; padding:var(--container-padding); }
+
+/* Utility for screen-reader only text */
+.sr-only, .vis {
+  position: absolute !important;
+  height: 1px; width: 1px; overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; border:0; padding:0; margin:-1px;
+}
+
+/* Header */
+.site-header{
+  border-bottom:1px solid rgba(7,32,51,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+  position: sticky; top:0; z-index:40;
+  backdrop-filter: blur(6px);
+}
+.header-inner{
+  display:flex; align-items:center; gap:var(--gap);
+  padding:0.75rem 0;
+}
+.brand h1{ margin:0; font-size:1.25rem; }
+.brand p{ margin:0; font-size:0.8rem; color:var(--muted) }
+
+/* Navigation */
+.main-nav{ margin-left:auto; display:flex; align-items:center; gap:1rem; }
+.nav-list{ list-style:none; display:flex; gap:0.75rem; padding:0; margin:0; }
+.nav-list a{
+  text-decoration:none; color:var(--text); padding:0.45rem 0.6rem; border-radius:8px;
+}
+.nav-list a:focus, .nav-list a:hover{ outline: none; box-shadow: 0 0 0 3px rgba(11,110,79,0.12); }
+
+/* Mobile menu toggle (keeps things accessible) */
+.nav-toggle{
+  display:none;
+  background:none; border:1px solid rgba(7,32,51,0.06);
+  padding:0.4rem 0.6rem; border-radius:8px;
+}
+@media(max-width:720px){
+  .nav-toggle{ display:inline-block }
+  .nav-list{ display:none; position:absolute; right:1rem; top:64px; flex-direction:column; background:var(--card-bg); padding:0.5rem; border-radius:8px; box-shadow:var(--shadow) }
+  .nav-list.show{ display:flex }
+}
+
+/* Controls */
+.controls{ display:flex; gap:0.5rem; align-items:center; margin-left:1rem; }
+.control-btn{
+  display:inline-flex; align-items:center; gap:0.5rem;
+  background:transparent; border:1px solid rgba(7,32,51,0.08); padding:0.45rem 0.6rem; border-radius:10px;
+  cursor:pointer; font-size:0.95rem;
+}
+.control-btn:focus{ outline:3px solid var(--focus); outline-offset:2px }
+.control-btn[aria-pressed="true"]{ background:var(--btn-bg); color:var(--btn-color); border-color:transparent; box-shadow:0 4px 16px rgba(0,0,0,0.12) }
+
+/* Skip link */
+.skip-link{
+  position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;
+}
+.skip-link:focus{
+  left:1rem; top:1rem; width:auto; height:auto; padding:.6rem 1rem; background:var(--accent); color:#000; border-radius:8px; z-index:9999;
+}
+
+/* Main content */
+.hero{ padding:1.25rem 0; background:transparent; border-bottom:1px solid rgba(7,32,51,0.04) }
+.card, .card-list{ background:var(--card-bg); margin:1rem 0; padding:1rem; border-radius:var(--radius); box-shadow:var(--shadow) }
+
+/* Focus-visible for keyboard only users (improves WCAG 2.4.7) */
+:focus:not(:focus-visible){ outline: none; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:3px }
+
+/* Footer */
+.site-footer{ padding:1rem 0; font-size:.9rem; border-top:1px solid rgba(7,32,51,0.04) }
+
+/* Small tweaks */
+ul{ padding-left:1.1rem; }
